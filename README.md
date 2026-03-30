@@ -42,7 +42,7 @@ cd Netflix-Imers-o-Front-End-Alura
  
 O projeto está disponível em produção via **Vercel**:
  
-🔗 [https://netflix-imers-o-front-end-alura.vercel.app/](https://clonenetflix-imers-o-front-end-alura.vercel.app/)
+🔗 [https://netflix-imers-o-front-end-alura.vercel.app/](https://luizhenrique1304.github.io/Netflix-Imers-o-Front-End-Alura/)
 
  
 ## 📁 Estrutura do projeto
