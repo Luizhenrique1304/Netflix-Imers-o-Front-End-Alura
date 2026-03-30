@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Netflix</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <button id="theme-toggle" type="button" aria-label="Alternar modo claro/escuro" aria-pressed="false"></button>
+
+    <main>
+        <header class="theme-header">
+            <h1>Quem está assistindo?</h1>
+        </header>
+
+        <section aria-label="Perfis disponíveis">
+            <nav class="profiles">
+                <ul class="profiles-list">
+                    <li class="profile-item">
+                        <a href="catalogo/catalogo.html" class="profile" data-name="Luiz Henrique" data-image="perfil1.png">
+                            <figure>
+                                <img src="assets/perfil1.png" alt="Avatar do Perfil 1">
+                                <figcaption>Luiz Henrique</figcaption>
+                            </figure>
+                        </a>
+                    </li>
+
+                    <li class="profile-item">
+                        <a href="catalogo/catalogo.html" class="profile" data-name="Perfil 2" data-image="perfil2.jpg">
+                            <figure>
+                                <img src="assets/perfil2.jpg" alt="Avatar do Perfil 2">
+                                <figcaption>Perfil 2</figcaption>
+                            </figure>
+                        </a>
+                    </li>
+
+                    <li class="profile-item">
+                        <a href="catalogo/catalogo.html" class="profile" data-name="Perfil 3" data-image="perfil3.jpg">
+                            <figure>
+                                <img src="assets/perfil3.jpg" alt="Avatar do Perfil 3">
+                                <figcaption>Perfil 3</figcaption>
+                            </figure>
+                        </a>
+                    </li>
+
+                    <li class="profile-item">
+                        <a href="catalogo/catalogo.html" class="profile" data-name="Perfil 4" data-image="perfil4.jpg">
+                            <figure>
+                                <img src="assets/perfil4.jpg" alt="Avatar do Perfil 4">
+                                <figcaption>Perfil 4</figcaption>
+                            </figure>
+                        </a>
+                    </li>
+
+                </ul>
+            </nav>
+
+            <section class="gerenciar">
+                <button type="button" class="botao-gerenciar">Gerenciar perfis</button>
+            </section>
+        </section>
+    </main>
+
+    <script>
+        const toggle = document.getElementById('theme-toggle');
+        const root = document.body;
+        const storedTheme = localStorage.getItem('netflix-theme');
+
+        function applyTheme(theme) {
+            if (theme === 'light') {
+                root.classList.add('light-mode');
+                root.classList.remove('dark-mode');
+                toggle.setAttribute('aria-pressed', 'true');
+                toggle.setAttribute('aria-label', 'Modo claro ativado');
+            } else {
+                root.classList.add('dark-mode');
+                root.classList.remove('light-mode');
+                toggle.setAttribute('aria-pressed', 'false');
+                toggle.setAttribute('aria-label', 'Modo escuro ativado');
+            }
+            localStorage.setItem('netflix-theme', theme);
+        }
+
+        toggle.addEventListener('click', () => {
+            applyTheme(root.classList.contains('light-mode') ? 'dark' : 'light');
+        });
+
+        if (storedTheme === 'light' || storedTheme === 'dark') {
+            applyTheme(storedTheme);
+        } else {
+            applyTheme('dark');
+        }
+    </script>
+    <script src="js/index.js"></script>
+</body>
+</html>
